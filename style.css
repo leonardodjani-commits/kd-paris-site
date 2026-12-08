@@ -1,0 +1,1126 @@
+/* =========================================
+   KD PARIS - STYLE.CSS
+   Design élégant : noir, or et blanc
+========================================= */
+
+
+/* 1. CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #c9a45c;
+    --gold-light: #e4c987;
+    --black: #171717;
+    --dark: #222222;
+    --white: #ffffff;
+    --cream: #f8f5ef;
+    --gray: #777777;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background-color: var(--white);
+    color: var(--dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+body {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('imagen/background.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+img.loaded {
+    opacity: 1;
+}
+
+
+/* 2. CABEÇALHO E MENU */
+
+.header {
+    background-color: var(--black);
+    color: var(--white);
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* LOGÓTIPO */
+
+.logo {
+    color: var(--white);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+/* MENU DE NAVEGAÇÃO */
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background-color: var(--gold);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+/* 3. PÁGINA INICIAL - HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 70px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    background-color: var(--cream);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+/* TEXTO PEQUENO */
+
+.subtitle {
+    display: inline-block;
+    color: #ad8744;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+/* TÍTULO PRINCIPAL */
+
+.hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.15;
+    margin: 15px 0 25px;
+    color: var(--black);
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+/* DESCRIÇÃO */
+
+.hero p {
+    color: #666666;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+
+/* 4. FOTOGRAFIA PRINCIPAL */
+
+.hero-image {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 540px;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    transition: transform 1s ease;
+}
+
+.hero-image:hover img {
+    transform: scale(1.05);
+}
+
+
+/* 5. BOTÕES */
+
+.btn {
+    display: inline-block;
+    padding: 17px 30px;
+    background-color: var(--gold);
+    color: var(--white);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--black);
+    border-color: var(--black);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--black);
+    margin-top: 40px;
+}
+
+.btn-outline:hover {
+    color: var(--white);
+    background-color: var(--dark);
+}
+
+
+/* 6. SECÇÃO DE SERVIÇOS */
+
+/* SERVICES */
+.services {
+    padding: 100px 7%;
+}
+
+.services-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.services-header .subtitle {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.services-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.services-header p {
+    max-width: 600px;
+    margin: 0 auto;
+    color: #777;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: #f8f8f8;
+    padding: 30px;
+    border-radius: 5px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+}
+
+.service-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #777;
+    line-height: 1.6;
+}
+
+/* GRELHA DOS SERVIÇOS */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+/* CARTÕES */
+
+.service-card {
+    padding: 35px 20px;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    background-color: var(--white);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.09);
+    border-color: var(--gold);
+}
+
+/* ÍCONES */
+
+.service-icon {
+    font-size: 35px;
+    color: var(--gold);
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 12px;
+    color: var(--black);
+}
+
+.service-card p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* 7. SECÇÃO DE RESERVAS */
+
+.reservation {
+    background-color: var(--cream);
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.reservation-heading {
+    margin-bottom: 35px;
+}
+
+.reservation-heading p {
+    color: var(--gray);
+}
+
+/* FORMULÁRIO */
+
+.reservation-form {
+    background-color: var(--white);
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px;
+    text-align: left;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
+}
+
+/* ETIQUETAS */
+
+.reservation-form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--black);
+}
+
+/* CAMPOS */
+
+.reservation-form input,
+.reservation-form select,
+.reservation-form textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    background-color: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* EFEITO AO CLICAR NOS CAMPOS */
+
+.reservation-form input:focus,
+.reservation-form select:focus,
+.reservation-form textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.12);
+}
+
+/* DATA E HORA */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* ÁREA DE MENSAGEM */
+
+.reservation-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* BOTÃO DE ENVIO */
+
+.submit-btn {
+    width: 100%;
+    margin-top: 25px;
+}
+
+
+/* 8. SECÇÃO À SAVOIR */
+
+.a-savoir {
+    padding: 90px 7%;
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: var(--white);
+}
+
+.a-savoir ul {
+    list-style: none;
+    margin: 30px 0;
+}
+
+.a-savoir li {
+    padding: 15px;
+    border-bottom: 1px solid #eeeeee;
+    line-height: 1.7;
+    color: #555555;
+}
+
+.a-savoir li::before {
+    content: "✦";
+    color: var(--gold);
+    margin-right: 12px;
+}
+
+/* INFORMAÇÕES ADICIONAIS */
+
+.information-box {
+    background-color: var(--cream);
+    padding: 30px;
+    border-left: 4px solid var(--gold);
+    border-radius: 5px;
+}
+
+.information-box p {
+    margin-bottom: 18px;
+    line-height: 1.8;
+    color: #555555;
+}
+
+.information-box p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* 9. RODAPÉ */
+
+footer {
+    background-color: var(--black);
+    color: var(--white);
+    padding: 40px 7%;
+    text-align: center;
+}
+
+footer p {
+    margin: 18px 0;
+    color: #aaaaaa;
+    font-size: 13px;
+}
+
+/* REDES SOCIAIS */
+
+.social-media {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.social-media a {
+    color: var(--gold);
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.social-media a:hover {
+    color: var(--white);
+}
+
+
+/* 10. ANIMAÇÕES DE ENTRADA */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* 11. ANIMAÇÃO DO BOTÃO */
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(201, 164, 92, 0.4);
+    }
+    
+    70% {
+        box-shadow: 0 0 0 12px rgba(201, 164, 92, 0);
+    }
+    
+    100% {
+        box-shadow: 0 0 0 0 rgba(201, 164, 92, 0);
+    }
+}
+
+
+/* 12. TABLETS */
+
+@media (max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 6%;
+    }
+    
+    .hero-content {
+        margin: 0 auto;
+    }
+    
+    .hero-image {
+        max-width: 650px;
+        margin: 0 auto;
+    }
+    
+    .hero-image img {
+        height: 480px;
+    }
+    
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* 13. TELEMÓVEIS */
+
+@media (max-width: 600px) {
+
+    /* CABEÇALHO */
+    
+    .header {
+        flex-direction: column;
+        gap: 18px;
+        padding: 18px 15px;
+    }
+    
+    .logo {
+        font-size: 26px;
+    }
+    
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav a {
+        font-size: 13px;
+    }
+    
+    /* PÁGINA INICIAL */
+    
+    .hero {
+        padding: 50px 20px;
+        gap: 35px;
+    }
+    
+    .hero h1 {
+        font-size: 42px;
+    }
+    
+    .hero p {
+        font-size: 15px;
+    }
+    
+    .hero-image img {
+        height: 400px;
+    }
+    
+    /* SERVIÇOS */
+    
+    .services {
+        padding: 70px 20px;
+    }
+    
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .services h2,
+    .reservation h2,
+    .a-savoir h2 {
+        font-size: 30px;
+    }
+    
+    /* RESERVAS */
+    
+    .reservation {
+        padding: 65px 15px;
+    }
+    
+    .reservation-form {
+        padding: 25px 18px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    /* INFORMAÇÕES */
+    
+    .a-savoir {
+        padding: 65px 20px;
+    }
+    
+    .information-box {
+        padding: 20px;
+    }
+    
+    /* RODAPÉ */
+    
+    footer {
+        padding: 35px 20px;
+    }
+
+}
+
+
+/* 14. ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+/* ==================================
+   GALERIA DE PENTEADOS KD PARIS
+================================== */
+
+.gallery {
+    padding: 100px 7%;
+    background: #ffffff;
+}
+
+.gallery-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.gallery-heading h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px;
+    color: #171717;
+    margin: 15px 0;
+}
+
+.gallery-heading p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* GRELHA */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* CARTÕES */
+
+.gallery-card {
+    background: #ffffff;
+    border-radius: 9px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.09);
+    overflow: hidden;
+}
+
+.gallery-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-card:hover .gallery-image img {
+    transform: scale(1.05);
+}
+
+.gallery-info {
+    padding: 25px;
+}
+
+.gallery-info h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.gallery-info p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.gallery-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.gallery-btn {
+    background-color: var(--black);
+    color: var(--white);
+    border: none;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.gallery-btn:hover {
+    background-color: var(--gold);
+}
+
+
+/* PAIEMENT */
+
+.paiement {
+    padding: 80px 6%;
+    background-color: var(--cream);
+    text-align: center;
+}
+
+.paiement h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 38px;
+    margin: 10px 0 20px;
+}
+
+.paiement p {
+    color: var(--gray);
+    margin: 0 auto 30px;
+    max-width: 600px;
+}
+
+.paiement ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.paiement li {
+    font-size: 18px;
+    color: var(--dark);
+}
+
+@media (max-width: 768px) {
+    .paiement {
+        padding: 60px 20px;
+    }
+    
+    .paiement ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}
+
+.social-media img {
+  width: 24px;
+  height: 24px;
+  transition: transform 0.3s ease;
+}
+
+.social-media a:hover img {
+  transform: translateY(-2px);
+}
+
+.hero-image {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 540px;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    transition: transform 1s ease;
+}
+
+.hero-image:hover img {
+    transform: scale(1.05);
+}
+
+/* AVANT VOTRE RENDEZ-VOUS */
+
+.avant-rdv {
+    padding: 90px 7%;
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: var(--white);
+}
+
+.avant-rdv h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 38px;
+    margin: 20px 0;
+    color: var(--black);
+}
+
+.avant-rdv p {
+    color: var(--gray);
+    margin-bottom: 45px;
+}
+
+.info-box {
+    background-color: var(--cream);
+    padding: 30px;
+    border-left: 4px solid var(--gold);
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+.info-box h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--black);
+}
+
+.info-box p {
+    margin-bottom: 0;
+}
+
+/* RENDEZ-VOUS */
+
+.rendez-vous {
+    padding: 90px 7%;
+    text-align: center;
+    background-color: var(--cream);
+}
+
+.rendez-vous h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 38px;
+    margin: 10px 0 40px;
+}
+
+.rendez-vous-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.rendez-vous-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.rendez-vous-card:hover {
+    transform: translateY(-5px);
+}
+
+.rendez-vous-card h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.rendez-vous-card p {
+    color: var(--gray);
+    margin-bottom: 20px;
+}
+
+.text-center {
+    text-align: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .rendez-vous-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: var(--white);
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+.customisation-options {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.customisation-options .option {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 15px;
+    cursor: pointer;
+}
+
+.customisation-options .option.selected {
+    border-color: var(--gold);
+    background-color: #f8f5ef;
+}
+
+.customisation-options .option h3 {
+    margin-bottom: 10px;
+}
+
+.customisation-options .option p {
+    margin-bottom: 10px;
+}
+
+.customisation-options .option ul {
+    list-style: none;
+    padding-left: 0;
+}
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.service-image {
+    width: 100%;
+    padding-top: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.service-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.05);
+}
+
+.service-info h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.service-info p {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.reservation-steps {
+    padding: 80px 7%;
+    text-align: center;
+    background-color: #dad9d3d0;
+}
+
+.reservation-steps h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 50px;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.step {
+    flex: 1;
+    min-width: 200px;
+    padding: 20px;
+    background-color: #ddd9d9;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.step img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.step p {
+    font-size: 18px;
+    color: #333;
+}

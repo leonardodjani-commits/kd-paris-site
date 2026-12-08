@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KD Paris, salon spécialisé dans les tresses et les coiffures afro à Sarcelles, France.">
+    <title>KD Paris | Salon de Coiffure</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- MENU -->
+    <header class="header">
+        <a href="index.html" class="logo">KD <span>PARIS</span></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="a-propos.html">À propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ACCUEIL -->
+        <section class="hero">
+            <div class="hero-content reveal">
+                <span class="subtitle">BEAUTÉ • ÉLÉGANCE • STYLE</span>
+                <h1>Sublimez votre beauté<span>naturelle.</span></h1>
+                <p>Bienvenue chez KD Paris. Découvrez nos coiffures et nos prestations spécialisées pour révéler votre élégance.</p>
+                <a href="#reservation" class="btn">PRENDRE RENDEZ-VOUS</a>
+            </div>
+            <div class="hero-image reveal">
+                <img src="imagen/kd-paris.jpeg" alt="Coiffures et beauté afro - KD Paris">
+            </div>
+        </section>
+
+      <!-- SERVICES -->
+<section class="services reveal" id="services">
+    <span class="subtitle">NOTRE SAVOIR-FAIRE</span>
+    <h2>Nos prestations</h2>
+    <p class="section-description">Des coiffures pensées pour mettre en valeur votre beauté et votre personnalité.</p>
+    <div class="service-grid">
+        <article class="service-card">
+            <div class="service-image">
+                <img src="imagen/Customisation.jpeg" alt="Customisation">
+            </div>
+            <div class="service-info">
+                <h3>Customisation</h3>
+                <p>Un style intemporel et élégant.</p>
+            </div>
+        </article>
+        <article class="service-card">
+            <div class="service-image">
+                <img src="imagen/Install & Custom.jpeg" alt="Install & Custom">
+            </div>
+            <div class="service-info">
+                <h3>Install & Custom</h3>
+                <p>Des tresses raffinées et sophistiquées.</p>
+            </div>
+        </article>
+        <article class="service-card">
+            <div class="service-image">
+                <img src="imagen/Installation.jpeg" alt="Installation">
+            </div>
+            <div class="service-info">
+                <h3>Installation</h3>
+                <p>Un style inspiré de la beauté africaine.</p>
+            </div>
+        </article>
+        <article class="service-card">
+            <div class="service-image">
+                <img src="imagen/Installation extérieure.jpeg" alt="Installation extérieure">
+            </div>
+            <div class="service-info">
+                <h3>Installation extérieure</h3>
+                <p>Des coiffures élégantes et modernes.</p>
+            </div>
+        </article>
+        <article class="service-card">
+            <div class="service-image">
+                <img src="imagen/Installation intérieure.jpeg" alt="Installation intérieure">
+            </div>
+            <div class="service-info">
+                <h3>Installation intérieure</h3>
+                <p>Des tresses légères avec une finition naturelle et confortable.</p>
+            </div>
+        </article>
+        <article class="service-card">
+            <div class="service-image">
+                <img src="imagen/Install & Custom LACE.jpeg" alt="Install & Custom LACE">
+            </div>
+            <div class="service-info">
+                <h3>Install & Custom LACE</h3>
+                <p>Des ondulations glamour pour une finition élégante et féminine.</p>
+            </div>
+        </article>
+    </div>
+    <a href="services.html" class="btn btn-outline">DÉCOUVRIR NOS SERVICES</a>
+</section>
+        <!-- RENDEZ-VOUS -->
+        <section class="rendez-vous reveal">
+            <span class="subtitle">RÉSERVEZ MAINTENANT</span>
+            <h2>Sélectionnez une catégorie</h2>
+            <div class="rendez-vous-grid">
+                <div class="rendez-vous-card" onclick="openModal('customisation-modal')">
+                    <h3>Customisation</h3>
+                    <p>Personnalisez votre coiffure selon vos préférences</p>
+                    <span class="btn btn-outline">SÉLECTIONNER</span>
+                </div>
+                <div class="rendez-vous-card" onclick="openModal('install-custom-modal')">
+                    <h3>Install &amp; Custom</h3>
+                    <p>Installation de tresses avec personnalisation</p>
+                    <span class="btn btn-outline">SÉLECTIONNER</span>
+                </div>
+                <div class="rendez-vous-card" onclick="openModal('installation-modal')">
+                    <h3>Installation</h3>
+                    <p>Installation de tresses ou autre coiffure</p>
+                    <span class="btn btn-outline">SÉLECTIONNER</span>
+                </div>
+                <div class="rendez-vous-card" onclick="openModal('ponytail-modal')">
+                    <h3>Ponytail</h3>
+                    <p>Installation d'une queue de cheval ou chignon</p>
+                    <span class="btn btn-outline">SÉLECTIONNER</span>
+                </div>
+            </div>
+            <p class="text-center">AFFICHER TOUS LES RENDEZ-VOUS</p>
+        </section>
+
+        <!-- CUSTOMISATION MODAL -->
+        <div id="customisation-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('customisation-modal')">&times;</span>
+                <h2>Customisation</h2>
+                <p>Personnalisez votre coiffure selon vos préférences</p>
+                <div class="customisation-options">
+                    <div class="option" onclick="selectCustomisation('lace')">
+                        <h3>Customisation Lace 13x4 / 13x6</h3>
+                        <p>1 heure @ 35,00 €</p>
+                        <ul>
+                            <li>Customisation</li>
+                            <li>Décoloration des nœuds</li>
+                            <li>Styling (raie au milieu ou sur le côté)</li>
+                        </ul>
+                    </div>
+                    <div class="option" onclick="selectCustomisation('closure')">
+                        <h3>Customisation Closure</h3>
+                        <p>1 heure @ 20,00 €</p>
+                        <ul>
+                            <li>Customisation</li>
+                            <li>Décoloration des nœuds</li>
+                            <li>Styling (raie au milieu ou sur le côté)</li>
+                        </ul>
+                    </div>
+                </div>
+                <p>Dépôt de la perruque<br>Veuillez déposer votre perruque 3 à 5 jours avant la date à laquelle vous souhaitez la récupérer.</p>
+                <img src="imagen/customisation.jpg" alt="Customisation">
+                <button id="customisation-booking-btn" class="btn" disabled>RÉSERVER</button>
+            </div>
+        </div>
+
+        <!-- INSTALL & CUSTOM MODAL -->
+        <div id="install-custom-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('install-custom-modal')">&times;</span>
+                <h2>Install &amp; Custom Closure</h2>
+                <p>1 heure 30 minutes @ 40,00 €</p>
+                <ul>
+                    <li>Customisation de la perruque</li>
+                    <li>Blanchiment des nœuds</li>
+                    <li>Pose avec raie (au milieu ou sur les côtés) avec lissage</li>
+                </ul>
+                <p>⚠️ Le styling complet est proposé en supplément.</p>
+                <p>👉 Le dépôt de la perruque doit être effectué entre 2 et 5 jours avant le rendez-vous.</p>
+                <img src="imagen/install-custom-closure.png" alt="Install & Custom Closure">
+                <button id="install-custom-booking-btn" class="btn">RÉSERVER</button>
+            </div>
+        </div>
+
+        <!-- INSTALLATION MODAL -->
+        <div id="installation-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('installation-modal')">&times;</span>
+                <h2>Installation intérieure</h2>
+                <p>40 €</p>
+                <p>Prestation réservée uniquement aux perruques customisées par mes soins.</p>
+                <ul>
+                    <li>Installation de la perruque</li>
+                    <li>Réalisation d'une raie (au milieu ou sur le côté) avec lissage</li>
+                </ul>
+                <p>Le styling est proposé en supplément.</p>
+                <p>Pour une repose, merci de bien retirer tous les résidus de colle avant votre rendez-vous.</p>
+                <img src="imagen/installation-interieure.png" alt="Installation intérieure">
+                <button id="installation-booking-btn" class="btn">RÉSERVER</button>
+            </div>
+        </div>
+
+        <!-- PONYTAIL MODAL -->
+        <div id="ponytail-modal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('ponytail-modal')">&times;</span>
+                <h2>Installation extérieure</h2>
+                <p>45 €</p>
+                <p>Prestation réservée aux perruques customisées en dehors de mon travail.</p>
+                <ul>
+                    <li>Pose de la perruque</li>
+                    <li>Raie au milieu ou sur les côtés</li>
+                </ul>
+                <p>Pour toute repose, la perruque doit être propre et sans aucun résidu de colle avant le rendez-vous.</p>
+                <p>En cas de non-respect, la prestation pourra être annulée ou des frais supplémentaires pourront s'appliquer.</p>
+                <img src="imagen/installation-exterieure.png" alt="Installation extérieure">
+                <button id="ponytail-booking-btn" class="btn">RÉSERVER</button>
+            </div>
+        </div>
+
+        <!-- AVANT VOTRE RENDEZ-VOUS -->
+        <section class="avant-rdv reveal">
+            <span class="subtitle">INFORMATIONS IMPORTANTES</span>
+            <h2>Avant votre rendez-vous</h2>
+            <p>Merci de prendre connaissance de ces conditions avant d'envoyer votre demande.</p>
+            <div class="info-box">
+                <h3>Paiement</h3>
+                <p>Un acompte de 10 € non remboursable est exigé pour confirmer la réservation. Une fois réglé, un e-mail de confirmation est envoyé. Le solde se règle exclusivement en espèces le jour du rendez-vous. Prévoyez l'appoint.</p>
+            </div>
+            <div class="info-box">
+                <h3>Dépôt de la perruque</h3>
+                <p>Indiquez votre nom Instagram ainsi que la date et l'heure de votre rendez-vous lors du dépôt. Déposez la perruque 2 à 5 jours avant le rendez-vous. Un dépôt seulement 24 h avant entraîne 10 € de frais. Dépôts possibles tous les jours, de 9 h à 20 h.</p>
+            </div>
+            <div class="info-box">
+                <h3>Retards</h3>
+                <p>Dès 15 minutes de retard : + 10 €. Dès 30 minutes : + 20 €. Au-delà de 30 minutes, le rendez-vous est automatiquement annulé.</p>
+            </div>
+            <div class="info-box">
+                <h3>Rendez-vous d'urgence</h3>
+                <p>Toute prestation de customisation réalisée en urgence le jour même entraîne un supplément de 15 €.</p>
+            </div>
+        </section>
+        <section class="reservation-steps">
+    <h2>Comment réserver</h2>
+    <div class="steps-container">
+        <div class="step">
+            <img src="imagen/step1.png" alt="Étape 1">
+            <p>Choisissez votre date et votre heure</p>
+        </div>
+        <div class="step">
+            <img src="imagen/step2.png" alt="Étape 2">
+            <p>Envoyez votre demande de rendez-vous</p>
+        </div>
+        <div class="step">
+            <img src="imagen/step3.png" alt="Étape 3">
+            <p>Confirmez par Instagram et réglez l'acompte</p>
+        </div>
+    </div>
+</section>
+
+        <!-- RESERVATION -->
+        <section class="reservation reveal" id="reservation">
+            <div class="reservation-heading">
+                <span class="subtitle">VOTRE BEAUTÉ, NOTRE PRIORITÉ</span>
+                <h2>Réservez votre rendez-vous</h2>
+                <p>Remplissez le formulaire ci-dessous pour envoyer votre demande de réservation.</p>
+            </div>
+            <form action="https://formspree.io/f/mbgonjvd" method="POST" class="reservation-form">
+                <input type="hidden" name="_subject" value="Nouvelle demande de rendez-vous - KD Paris">
+                <label for="service">Prestation souhaitée *</label>
+                <select id="service" name="service" required>
+                    <option value="">Sélectionnez une prestation</option>
+                    <option value="Customisation">Customisation</option>
+                    <option value="Install &amp; Custom">Install &amp; Custom</option>
+                    <option value="Installation">Installation</option>
+                    <option value="Ponytail">Ponytail</option>
+                </select>
+                <div class="form-row">
+                    <div>
+                        <label for="date">Date souhaitée *</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div>
+                        <label for="time">Heure souhaitée *</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                </div>
+                <label for="name">Nom et prénom *</label>
+                <input type="text" id="name" name="name" placeholder="Votre nom complet" required>
+                <label for="instagram">Nom Instagram *</label>
+                <input type="text" id="instagram" name="instagram" placeholder="@votrecompte" required>
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" placeholder="Votre adresse email" required>
+                <label for="phone">Téléphone *</label>
+                <input type="tel" id="phone" name="phone" placeholder="Votre numéro de téléphone" required>
+                <label for="message">Message complémentaire</label>
+                <textarea id="message" name="message" placeholder="Informations complémentaires..."></textarea>
+                <button type="submit" class="btn submit-btn">ENVOYER MA DEMANDE</button>
+                <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+            </form>
+        </section>
+
+        <!-- INFORMATIONS -->
+        <section class="a-savoir reveal">
+            <span class="subtitle">INFORMATIONS IMPORTANTES</span>
+            <h2>À savoir avant votre rendez-vous</h2>
+            <ul>
+                <li>Paiements acceptés exclusivement en espèces.</li>
+<li>Aucun accompagnateur n'est accepté.</li>
+<li>Les dentelles présentant de gros nœuds ou une teinte grise ne sont pas acceptées.</li>
+<li>Apportez votre fond de teint et venez avec des tresses bien plates.</li>
+</ul>
+<div class="information-box">
+<p>Indiquez votre nom Instagram ainsi que la date et l'heure de votre rendez-vous lors du dépôt. Déposez la perruque 2 à 5 jours avant le rendez-vous. Un dépôt seulement 24 h avant entraîne 10 € de frais. Dépôts possibles tous les jours, de 9 h à 20 h.</p>
+<p>Toute prestation de customisation réalisée en urgence le jour même entraîne un supplément de 15 €.</p>
+<p>Envoyez un message sur Instagram pour confirmer le rendez-vous, au plus tard la veille avant 20 h. Après confirmation, un e-mail contenant l'adresse et les informations nécessaires vous est envoyé.</p>
+</div>
+</section>
+</main>
+
+<!-- PAIEMENT -->
+<section class="paiement reveal">
+    <span class="subtitle">MÉTHODES DE PAIEMENT</span>
+    <h2>Paiement</h2>
+    <p>Nous acceptons les méthodes de paiement suivantes :</p>
+    <ul>
+        <li>Espèces</li>
+        <li>Carte bancaire (Visa, Mastercard)</li>
+        <li>PayPal</li>
+        <li>Virement bancaire</li>
+    </ul>
+    <p>Le paiement est dû à la fin de chaque rendez-vous. Pour les virements bancaires, veuillez effectuer le paiement au moins 24 heures avant votre rendez-vous.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <a href="index.html" class="logo">KD <span>PARIS</span></a>
+    <p>© 2026 KD Paris. Tous droits réservés.</p>
+    <div class="social-media">
+        <!-- Remplace les # par tes véritables liens -->
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+    </div>
+</footer>
+
+<!-- ANIMATIONS ET SCRIPTS -->
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+
+    const images = document.querySelectorAll('img');
+
+    images.forEach(img => {
+        img.addEventListener('load', () => {
+            img.classList.add('loaded');
+        });
+    });
+
+    function openModal(modalId) {
+        document.getElementById(modalId).style.display = "block";
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+    }
+
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.style.display = "none";
+        }
+    }
+
+    let selectedCustomisation = null;
+
+    function selectCustomisation(option) {
+        selectedCustomisation = option;
+        document.querySelectorAll('.customisation-options .option').forEach(opt => {
+            opt.classList.remove('selected');
+        });
+        document.querySelector(`.customisation-options .option[onclick="selectCustomisation('${option}')"]`).classList.add('selected');
+        document.getElementById('customisation-booking-btn').disabled = false;
+    }
+
+    document.getElementById('customisation-booking-btn').addEventListener('click', function() {
+        if (selectedCustomisation) {
+            document.getElementById('service').value = selectedCustomisation === 'lace' ? 'Customisation Lace 13x4 / 13x6' : 'Customisation Closure';
+            closeModal('customisation-modal');
+            document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
+        }
+    });
+
+    document.getElementById('install-custom-booking-btn').addEventListener('click', function() {
+        document.getElementById('service').value = 'Install & Custom';
+        closeModal('install-custom-modal');
+        document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
+    });
+
+    document.getElementById('installation-booking-btn').addEventListener('click', function() {
+        document.getElementById('service').value = 'Installation';
+        closeModal('installation-modal');
+        document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
+    });
+
+    document.getElementById('ponytail-booking-btn').addEventListener('click', function() {
+        document.getElementById('service').value = 'Ponytail';
+        closeModal('ponytail-modal');
+        document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
+    });
+</script>
+
+</body>
+</html>
