@@ -1,422 +1,969 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="KD Paris, salon spécialisé dans les tresses et les coiffures afro à Sarcelles, France.">
-    <title>KD Paris | Salon de Coiffure</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <!-- MENU -->
-    <header class="header">
-        <a href="index.html" class="logo">KD <span>PARIS</span></a>
-        <nav>
-            <ul>
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="services.html">Services</a></li>
-                <li><a href="a-propos.html">À propos</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+/* =========================================
+   KD PARIS - STYLE.CSS
+   Design inspirado nos princípios do HeroUI v2
+   - Variantes semânticas consistentes
+   - Sistema de cores com CSS variables
+   - Estados previsíveis (hover, focus, disabled)
+   - Componentes compostos com estrutura clara
+========================================= */
 
-    <main>
-        <!-- ACCUEIL -->
-        <section class="hero">
-            <div class="hero-content reveal">
-                <span class="subtitle">BEAUTÉ • ÉLÉGANCE • STYLE</span>
-                <h1>Sublimez votre beauté<span>naturelle.</span></h1>
-                <p>Bienvenue chez KD Paris. Découvrez nos coiffures et nos prestations spécialisées pour révéler votre élégance.</p>
-                <a href="#reservation" class="btn">PRENDRE RENDEZ-VOUS</a>
-            </div>
-            <div class="hero-image reveal">
-                <img src="imagen/kd-paris.jpeg" alt="Coiffures et beauté afro - KD Paris">
-            </div>
-        </section>
+/* ===== 1. DESIGN TOKENS (princípios HeroUI v2) ===== */
+:root {
+    /* Cores semânticas — padrão HeroUI v2 */
+    --primary: #c9a45c;           /* Dourado KD Paris */
+    --primary-foreground: #ffffff;
+    --primary-hover: #b8934a;
+    
+    --secondary: #f8f5ef;         /* Creme */
+    --secondary-foreground: #171717;
+    
+    --tertiary: transparent;
+    --tertiary-foreground: #171717;
+    
+    --success: #17c964;
+    --warning: #f5a524;
+    --danger: #f31260;
+    
+    --background: #ffffff;
+    --foreground: #171717;
+    --muted: #777777;
+    --muted-foreground: #999999;
+    
+    --border: #e8e2d8;
+    --border-strong: #d8d2c8;
+    
+    --surface: #ffffff;
+    --surface-secondary: #faf8f5;
+    
+    /* Layout tokens — HeroUI v2 */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+    
+    --disabled-opacity: 0.5;
+    
+    /* Tipografia */
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+}
 
-      <!-- SERVICES -->
-<section class="services reveal" id="services">
-    <span class="subtitle">NOTRE SAVOIR-FAIRE</span>
-    <h2>Nos prestations</h2>
-    <p class="section-description">Des coiffures pensées pour mettre en valeur votre beauté et votre personnalité.</p>
-    <div class="service-grid">
-        <article class="service-card">
-            <div class="service-image">
-                <img src="imagen/Customisation.jpeg" alt="Customisation">
-            </div>
-            <div class="service-info">
-                <h3>Customisation</h3>
-                <p>Un style intemporel et élégant.</p>
-            </div>
-        </article>
-        <article class="service-card">
-            <div class="service-image">
-                <img src="imagen/Install & Custom.jpeg" alt="Install & Custom">
-            </div>
-            <div class="service-info">
-                <h3>Install & Custom</h3>
-                <p>Des tresses raffinées et sophistiquées.</p>
-            </div>
-        </article>
-        <article class="service-card">
-            <div class="service-image">
-                <img src="imagen/Installation.jpeg" alt="Installation">
-            </div>
-            <div class="service-info">
-                <h3>Installation</h3>
-                <p>Un style inspiré de la beauté africaine.</p>
-            </div>
-        </article>
-        <article class="service-card">
-            <div class="service-image">
-                <img src="imagen/Installation extérieure.jpeg" alt="Installation extérieure">
-            </div>
-            <div class="service-info">
-                <h3>Installation extérieure</h3>
-                <p>Des coiffures élégantes et modernes.</p>
-            </div>
-        </article>
-        <article class="service-card">
-            <div class="service-image">
-                <img src="imagen/Installation intérieure.jpeg" alt="Installation intérieure">
-            </div>
-            <div class="service-info">
-                <h3>Installation intérieure</h3>
-                <p>Des tresses légères avec une finition naturelle et confortable.</p>
-            </div>
-        </article>
-        <article class="service-card">
-            <div class="service-image">
-                <img src="imagen/Install & Custom LACE.jpeg" alt="Install & Custom LACE">
-            </div>
-            <div class="service-info">
-                <h3>Install & Custom LACE</h3>
-                <p>Des ondulations glamour pour une finition élégante et féminine.</p>
-            </div>
-        </article>
-    </div>
-    <a href="services.html" class="btn btn-outline">DÉCOUVRIR NOS SERVICES</a>
-</section>
-        <!-- RENDEZ-VOUS -->
-        <section class="rendez-vous reveal">
-            <span class="subtitle">RÉSERVEZ MAINTENANT</span>
-            <h2>Sélectionnez une catégorie</h2>
-            <div class="rendez-vous-grid">
-                <div class="rendez-vous-card" onclick="openModal('customisation-modal')">
-                    <h3>Customisation</h3>
-                    <p>Personnalisez votre coiffure selon vos préférences</p>
-                    <span class="btn btn-outline">SÉLECTIONNER</span>
-                </div>
-                <div class="rendez-vous-card" onclick="openModal('install-custom-modal')">
-                    <h3>Install &amp; Custom</h3>
-                    <p>Installation de tresses avec personnalisation</p>
-                    <span class="btn btn-outline">SÉLECTIONNER</span>
-                </div>
-                <div class="rendez-vous-card" onclick="openModal('installation-modal')">
-                    <h3>Installation</h3>
-                    <p>Installation de tresses ou autre coiffure</p>
-                    <span class="btn btn-outline">SÉLECTIONNER</span>
-                </div>
-                <div class="rendez-vous-card" onclick="openModal('ponytail-modal')">
-                    <h3>Ponytail</h3>
-                    <p>Installation d'une queue de cheval ou chignon</p>
-                    <span class="btn btn-outline">SÉLECTIONNER</span>
-                </div>
-            </div>
-            <p class="text-center">AFFICHER TOUS LES RENDEZ-VOUS</p>
-        </section>
+/* ===== 2. RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        <!-- CUSTOMISATION MODAL -->
-        <div id="customisation-modal" class="modal">
-            <div class="modal-content">
-                <span class="close" onclick="closeModal('customisation-modal')">&times;</span>
-                <h2>Customisation</h2>
-                <p>Personnalisez votre coiffure selon vos préférences</p>
-                <div class="customisation-options">
-                    <div class="option" onclick="selectCustomisation('lace')">
-                        <h3>Customisation Lace 13x4 / 13x6</h3>
-                        <p>1 heure @ 35,00 €</p>
-                        <ul>
-                            <li>Customisation</li>
-                            <li>Décoloration des nœuds</li>
-                            <li>Styling (raie au milieu ou sur le côté)</li>
-                        </ul>
-                    </div>
-                    <div class="option" onclick="selectCustomisation('closure')">
-                        <h3>Customisation Closure</h3>
-                        <p>1 heure @ 20,00 €</p>
-                        <ul>
-                            <li>Customisation</li>
-                            <li>Décoloration des nœuds</li>
-                            <li>Styling (raie au milieu ou sur le côté)</li>
-                        </ul>
-                    </div>
-                </div>
-                <p>Dépôt de la perruque<br>Veuillez déposer votre perruque 3 à 5 jours avant la date à laquelle vous souhaitez la récupérer.</p>
-                <img src="imagen/customisation.jpg" alt="Customisation">
-                <button id="customisation-booking-btn" class="btn" disabled>RÉSERVER</button>
-            </div>
-        </div>
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
 
-        <!-- INSTALL & CUSTOM MODAL -->
-        <div id="install-custom-modal" class="modal">
-            <div class="modal-content">
-                <span class="close" onclick="closeModal('install-custom-modal')">&times;</span>
-                <h2>Install &amp; Custom Closure</h2>
-                <p>1 heure 30 minutes @ 40,00 €</p>
-                <ul>
-                    <li>Customisation de la perruque</li>
-                    <li>Blanchiment des nœuds</li>
-                    <li>Pose avec raie (au milieu ou sur les côtés) avec lissage</li>
-                </ul>
-                <p>⚠️ Le styling complet est proposé en supplément.</p>
-                <p>👉 Le dépôt de la perruque doit être effectué entre 2 et 5 jours avant le rendez-vous.</p>
-                <img src="imagen/install-custom-closure.png" alt="Install & Custom Closure">
-                <button id="install-custom-booking-btn" class="btn">RÉSERVER</button>
-            </div>
-        </div>
+body {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('imagen/background.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
 
-        <!-- INSTALLATION MODAL -->
-        <div id="installation-modal" class="modal">
-            <div class="modal-content">
-                <span class="close" onclick="closeModal('installation-modal')">&times;</span>
-                <h2>Installation intérieure</h2>
-                <p>40 €</p>
-                <p>Prestation réservée uniquement aux perruques customisées par mes soins.</p>
-                <ul>
-                    <li>Installation de la perruque</li>
-                    <li>Réalisation d'une raie (au milieu ou sur le côté) avec lissage</li>
-                </ul>
-                <p>Le styling est proposé en supplément.</p>
-                <p>Pour une repose, merci de bien retirer tous les résidus de colle avant votre rendez-vous.</p>
-                <img src="imagen/installation-interieure.png" alt="Installation intérieure">
-                <button id="installation-booking-btn" class="btn">RÉSERVER</button>
-            </div>
-        </div>
+img {
+    max-width: 100%;
+    display: block;
+}
 
-        <!-- PONYTAIL MODAL -->
-        <div id="ponytail-modal" class="modal">
-            <div class="modal-content">
-                <span class="close" onclick="closeModal('ponytail-modal')">&times;</span>
-                <h2>Installation extérieure</h2>
-                <p>45 €</p>
-                <p>Prestation réservée aux perruques customisées en dehors de mon travail.</p>
-                <ul>
-                    <li>Pose de la perruque</li>
-                    <li>Raie au milieu ou sur les côtés</li>
-                </ul>
-                <p>Pour toute repose, la perruque doit être propre et sans aucun résidu de colle avant le rendez-vous.</p>
-                <p>En cas de non-respect, la prestation pourra être annulée ou des frais supplémentaires pourront s'appliquer.</p>
-                <img src="imagen/installation-exterieure.png" alt="Installation extérieure">
-                <button id="ponytail-booking-btn" class="btn">RÉSERVER</button>
-            </div>
-        </div>
+/* Imagens com fade-in (opcional) */
+img.fade-img {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
 
-        <!-- AVANT VOTRE RENDEZ-VOUS -->
-        <section class="avant-rdv reveal">
-            <span class="subtitle">INFORMATIONS IMPORTANTES</span>
-            <h2>Avant votre rendez-vous</h2>
-            <p>Merci de prendre connaissance de ces conditions avant d'envoyer votre demande.</p>
-            <div class="info-box">
-                <h3>Paiement</h3>
-                <p>Un acompte de 10 € non remboursable est exigé pour confirmer la réservation. Une fois réglé, un e-mail de confirmation est envoyé. Le solde se règle exclusivement en espèces le jour du rendez-vous. Prévoyez l'appoint.</p>
-            </div>
-            <div class="info-box">
-                <h3>Dépôt de la perruque</h3>
-                <p>Indiquez votre nom Instagram ainsi que la date et l'heure de votre rendez-vous lors du dépôt. Déposez la perruque 2 à 5 jours avant le rendez-vous. Un dépôt seulement 24 h avant entraîne 10 € de frais. Dépôts possibles tous les jours, de 9 h à 20 h.</p>
-            </div>
-            <div class="info-box">
-                <h3>Retards</h3>
-                <p>Dès 15 minutes de retard : + 10 €. Dès 30 minutes : + 20 €. Au-delà de 30 minutes, le rendez-vous est automatiquement annulé.</p>
-            </div>
-            <div class="info-box">
-                <h3>Rendez-vous d'urgence</h3>
-                <p>Toute prestation de customisation réalisée en urgence le jour même entraîne un supplément de 15 €.</p>
-            </div>
-        </section>
-        <section class="reservation-steps">
-    <h2>Comment réserver</h2>
-    <div class="steps-container">
-        <div class="step">
-            <img src="imagen/step1.png" alt="Étape 1">
-            <p>Choisissez votre date et votre heure</p>
-        </div>
-        <div class="step">
-            <img src="imagen/step2.png" alt="Étape 2">
-            <p>Envoyez votre demande de rendez-vous</p>
-        </div>
-        <div class="step">
-            <img src="imagen/step3.png" alt="Étape 3">
-            <p>Confirmez par Instagram et réglez l'acompte</p>
-        </div>
-    </div>
-</section>
+img.fade-img.loaded {
+    opacity: 1;
+}
 
-        <!-- RESERVATION -->
-        <section class="reservation reveal" id="reservation">
-            <div class="reservation-heading">
-                <span class="subtitle">VOTRE BEAUTÉ, NOTRE PRIORITÉ</span>
-                <h2>Réservez votre rendez-vous</h2>
-                <p>Remplissez le formulaire ci-dessous pour envoyer votre demande de réservation.</p>
-            </div>
-            <form action="https://formspree.io/f/mbgonjvd" method="POST" class="reservation-form">
-                <input type="hidden" name="_subject" value="Nouvelle demande de rendez-vous - KD Paris">
-                <label for="service">Prestation souhaitée *</label>
-                <select id="service" name="service" required>
-                    <option value="">Sélectionnez une prestation</option>
-                    <option value="Customisation">Customisation</option>
-                    <option value="Install &amp; Custom">Install &amp; Custom</option>
-                    <option value="Installation">Installation</option>
-                    <option value="Ponytail">Ponytail</option>
-                </select>
-                <div class="form-row">
-                    <div>
-                        <label for="date">Date souhaitée *</label>
-                        <input type="date" id="date" name="date" required>
-                    </div>
-                    <div>
-                        <label for="time">Heure souhaitée *</label>
-                        <input type="time" id="time" name="time" required>
-                    </div>
-                </div>
-                <label for="name">Nom et prénom *</label>
-                <input type="text" id="name" name="name" placeholder="Votre nom complet" required>
-                <label for="instagram">Nom Instagram *</label>
-                <input type="text" id="instagram" name="instagram" placeholder="@votrecompte" required>
-                <label for="email">Email *</label>
-                <input type="email" id="email" name="email" placeholder="Votre adresse email" required>
-                <label for="phone">Téléphone *</label>
-                <input type="tel" id="phone" name="phone" placeholder="Votre numéro de téléphone" required>
-                <label for="message">Message complémentaire</label>
-                <textarea id="message" name="message" placeholder="Informations complémentaires..."></textarea>
-                <button type="submit" class="btn submit-btn">ENVOYER MA DEMANDE</button>
-                <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-            </form>
-        </section>
+/* Imagens dos modais sempre visíveis */
+.modal-content img,
+.modal img {
+    opacity: 1 !important;
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin: 1rem 0;
+    background: var(--surface-secondary);
+}
 
-        <!-- INFORMATIONS -->
-        <section class="a-savoir reveal">
-            <span class="subtitle">INFORMATIONS IMPORTANTES</span>
-            <h2>À savoir avant votre rendez-vous</h2>
-            <ul>
-                <li>Paiements acceptés exclusivement en espèces.</li>
-<li>Aucun accompagnateur n'est accepté.</li>
-<li>Les dentelles présentant de gros nœuds ou une teinte grise ne sont pas acceptées.</li>
-<li>Apportez votre fond de teint et venez avec des tresses bien plates.</li>
-</ul>
-<div class="information-box">
-<p>Indiquez votre nom Instagram ainsi que la date et l'heure de votre rendez-vous lors du dépôt. Déposez la perruque 2 à 5 jours avant le rendez-vous. Un dépôt seulement 24 h avant entraîne 10 € de frais. Dépôts possibles tous les jours, de 9 h à 20 h.</p>
-<p>Toute prestation de customisation réalisée en urgence le jour même entraîne un supplément de 15 €.</p>
-<p>Envoyez un message sur Instagram pour confirmer le rendez-vous, au plus tard la veille avant 20 h. Après confirmation, un e-mail contenant l'adresse et les informations nécessaires vous est envoyé.</p>
-</div>
-</section>
-</main>
+/* ===== 3. CABEÇALHO ===== */
+.header {
+    background-color: #171717;
+    color: #ffffff;
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-md);
+}
 
-<!-- PAIEMENT -->
-<section class="paiement reveal">
-    <span class="subtitle">MÉTHODES DE PAIEMENT</span>
-    <h2>Paiement</h2>
-    <p>Nous acceptons les méthodes de paiement suivantes :</p>
-    <ul>
-        <li>Espèces</li>
-        <li>Carte bancaire (Visa, Mastercard)</li>
-        <li>PayPal</li>
-        <li>Virement bancaire</li>
-    </ul>
-    <p>Le paiement est dû à la fin de chaque rendez-vous. Pour les virements bancaires, veuillez effectuer le paiement au moins 24 heures avant votre rendez-vous.</p>
-</section>
+.logo {
+    color: #ffffff;
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
 
-<!-- FOOTER -->
-<footer>
-    <a href="index.html" class="logo">KD <span>PARIS</span></a>
-    <p>© 2026 KD Paris. Tous droits réservés.</p>
-    <div class="social-media">
-        <!-- Remplace les # par tes véritables liens -->
-        <a href="#" aria-label="Instagram">Instagram</a>
-        <a href="#" aria-label="Facebook">Facebook</a>
-    </div>
-</footer>
+.logo span {
+    color: var(--primary);
+}
 
-<!-- ANIMATIONS ET SCRIPTS -->
-<script>
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.15
-    });
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+}
 
-    document.querySelectorAll(".reveal").forEach(element => {
-        observer.observe(element);
-    });
+/* Links de navegação — estilo HeroUI (ghost variant) */
+nav a {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+    position: relative;
+}
 
-    const images = document.querySelectorAll('img');
+nav a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+}
 
-    images.forEach(img => {
-        img.addEventListener('load', () => {
-            img.classList.add('loaded');
-        });
-    });
+/* ===== 4. HERO ===== */
+.hero {
+    min-height: 650px;
+    padding: 70px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    background-color: var(--secondary);
+}
 
-    function openModal(modalId) {
-        document.getElementById(modalId).style.display = "block";
+.hero-content {
+    max-width: 550px;
+}
+
+.subtitle {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.15;
+    margin: 12px 0 24px;
+    color: var(--foreground);
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.hero-image {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 540px;
+    object-fit: cover;
+    object-position: center 30%;
+    transition: transform 0.8s ease;
+}
+
+.hero-image:hover img {
+    transform: scale(1.03);
+}
+
+/* ===== 5. BOTÕES — Sistema de variantes HeroUI v2 ===== */
+
+/* Base */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 28px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn:disabled {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Variante: primary (solid) — HeroUI v2 */
+.btn-primary,
+.btn {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Variante: secondary (bordered) — HeroUI v2 */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--foreground);
+    border: 1.5px solid var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background-color: var(--secondary);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Variante: tertiary (light/flat) — HeroUI v2 */
+.btn-tertiary {
+    background-color: var(--secondary);
+    color: var(--foreground);
+}
+
+.btn-tertiary:hover:not(:disabled) {
+    background-color: #ede8df;
+}
+
+/* Variante: ghost — HeroUI v2 */
+.btn-ghost {
+    background-color: transparent;
+    color: var(--foreground);
+}
+
+.btn-ghost:hover:not(:disabled) {
+    background-color: var(--secondary);
+}
+
+/* Variante: outline (para compatibilidade) */
+.btn-outline {
+    background-color: transparent;
+    color: var(--foreground);
+    border: 1.5px solid var(--border-strong);
+    margin-top: 40px;
+}
+
+.btn-outline:hover:not(:disabled) {
+    background-color: var(--foreground);
+    color: #ffffff;
+    border-color: var(--foreground);
+}
+
+/* ===== 6. SERVIÇOS ===== */
+.services {
+    padding: 100px 7%;
+    text-align: center;
+    background-color: var(--background);
+}
+
+.services h2 {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--foreground);
+}
+
+.section-description {
+    max-width: 600px;
+    margin: 0 auto 48px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+/* Service Card — estrutura HeroUI Card */
+.service-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: all 0.25s ease;
+    text-align: left;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary);
+}
+
+.service-image {
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: var(--surface-secondary);
+}
+
+.service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover .service-image img {
+    transform: scale(1.04);
+}
+
+.service-info {
+    padding: 20px;
+}
+
+.service-info h3 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--foreground);
+}
+
+.service-info p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== 7. RENDEZ-VOUS — GRID INALTERADO ===== */
+.rendez-vous {
+    padding: 90px 7%;
+    text-align: center;
+    background-color: var(--secondary);
+}
+
+.rendez-vous h2 {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    margin: 10px 0 40px;
+    color: var(--foreground);
+}
+
+.rendez-vous-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+/* Rendez-vous Card — estilo Card interativo do HeroUI */
+.rendez-vous-card {
+    background-color: var(--surface);
+    padding: 28px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+    cursor: pointer;
+    text-align: left;
+}
+
+.rendez-vous-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary);
+}
+
+.rendez-vous-card h3 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--foreground);
+}
+
+.rendez-vous-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.rendez-vous-card .btn-outline {
+    margin-top: 0;
+}
+
+.text-center {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 13px;
+    color: var(--primary);
+}
+
+/* ===== 8. MODAIS — Estrutura HeroUI Modal ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+    padding: 2rem 1rem;
+}
+
+.modal-content {
+    background-color: var(--surface);
+    margin: 2rem auto;
+    padding: 2rem;
+    border: none;
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 640px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    animation: modalIn 0.25s ease;
+    text-align: left;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-content h2 {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--foreground);
+}
+
+.modal-content > p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-size: 15px;
+}
+
+.modal-content ul {
+    margin: 1rem 0 1rem 1.5rem;
+    color: var(--foreground);
+    font-size: 14px;
+}
+
+.modal-content ul li {
+    margin-bottom: 6px;
+}
+
+/* Botão fechar — estilo HeroUI CloseButton */
+.close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    color: var(--muted);
+    font-size: 20px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1;
+    background: transparent;
+    border: none;
+}
+
+.close:hover {
+    background-color: var(--secondary);
+    color: var(--foreground);
+}
+
+.modal-content .btn {
+    width: 100%;
+    margin-top: 16px;
+}
+
+/* ===== 9. CUSTOMISATION OPTIONS — Radio cards estilo HeroUI ===== */
+.customisation-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 1.5rem 0;
+}
+
+.customisation-options .option {
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--surface);
+}
+
+.customisation-options .option:hover {
+    border-color: var(--primary);
+    background-color: var(--secondary);
+}
+
+.customisation-options .option.selected {
+    border-color: var(--primary);
+    background-color: #fdf8ee;
+    box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.15);
+}
+
+.customisation-options .option h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+    color: var(--foreground);
+}
+
+.customisation-options .option > p {
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.customisation-options .option ul {
+    margin: 0 0 0 1rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* ===== 10. AVANT RDV — Info Cards ===== */
+.avant-rdv {
+    padding: 90px 7%;
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: var(--background);
+    text-align: center;
+}
+
+.avant-rdv h2 {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    margin: 16px 0;
+    color: var(--foreground);
+}
+
+.avant-rdv > p {
+    color: var(--muted);
+    margin-bottom: 40px;
+}
+
+.info-box {
+    background-color: var(--secondary);
+    padding: 24px;
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.info-box h3 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: var(--foreground);
+}
+
+.info-box p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ===== 11. RESERVATION STEPS ===== */
+.reservation-steps {
+    padding: 80px 7%;
+    text-align: center;
+    background-color: #ede8df;
+}
+
+.reservation-steps h2 {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 48px;
+    color: var(--foreground);
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.step {
+    flex: 1;
+    min-width: 200px;
+    padding: 24px;
+    background-color: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.step img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    margin: 0 auto 16px;
+}
+
+.step p {
+    font-size: 16px;
+    color: var(--foreground);
+    font-weight: 500;
+}
+
+/* ===== 12. FORMULÁRIO — Estrutura HeroUI TextField ===== */
+.reservation {
+    background-color: var(--secondary);
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.reservation-heading {
+    margin-bottom: 32px;
+}
+
+.reservation-heading p {
+    color: var(--muted);
+}
+
+.reservation-form {
+    background-color: var(--surface);
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 36px;
+    text-align: left;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+}
+
+.reservation-form label {
+    display: block;
+    margin: 16px 0 6px;
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--foreground);
+}
+
+.reservation-form input,
+.reservation-form select,
+.reservation-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--foreground);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reservation-form input:focus,
+.reservation-form select:focus,
+.reservation-form textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(201, 164, 92, 0.15);
+}
+
+.reservation-form input::placeholder,
+.reservation-form textarea::placeholder {
+    color: var(--muted-foreground);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.reservation-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 24px;
+}
+
+/* ===== 13. À SAVOIR ===== */
+.a-savoir {
+    padding: 90px 7%;
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: var(--background);
+}
+
+.a-savoir ul {
+    list-style: none;
+    margin: 24px 0;
+    padding: 0;
+}
+
+.a-savoir li {
+    padding: 14px 14px 14px 32px;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.7;
+    color: var(--muted);
+    position: relative;
+    font-size: 14px;
+}
+
+.a-savoir li::before {
+    content: "✦";
+    color: var(--primary);
+    position: absolute;
+    left: 8px;
+}
+
+.information-box {
+    background-color: var(--secondary);
+    padding: 24px;
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+}
+
+.information-box p {
+    margin-bottom: 16px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.information-box p:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== 14. PAIEMENT ===== */
+.paiement {
+    padding: 80px 6%;
+    background-color: var(--secondary);
+    text-align: center;
+}
+
+.paiement h2 {
+    font-family: var(--font-serif);
+    font-size: 38px;
+    margin: 8px 0 16px;
+    color: var(--foreground);
+}
+
+.paiement p {
+    color: var(--muted);
+    margin: 0 auto 24px;
+    max-width: 600px;
+}
+
+.paiement ul {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.paiement li {
+    font-size: 14px;
+    color: var(--foreground);
+    padding: 8px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+}
+
+/* ===== 15. RODAPÉ ===== */
+footer {
+    background-color: #171717;
+    color: #ffffff;
+    padding: 40px 7%;
+    text-align: center;
+}
+
+footer p {
+    margin: 16px 0;
+    color: #999999;
+    font-size: 13px;
+}
+
+.social-media {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+}
+
+.social-media a {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.social-media a:hover {
+    color: #ffffff;
+}
+
+.social-media img {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s ease;
+    opacity: 1 !important;
+}
+
+.social-media a:hover img {
+    transform: translateY(-2px);
+}
+
+/* ===== 16. ANIMAÇÕES ===== */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== 17. RESPONSIVO ===== */
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 6%;
     }
+    .hero-content { margin: 0 auto; }
+    .hero-image { max-width: 650px; margin: 0 auto; }
+    .hero-image img { height: 480px; }
+    .service-grid { grid-template-columns: repeat(2, 1fr); }
+}
 
-    function closeModal(modalId) {
-        document.getElementById(modalId).style.display = "none";
+@media (max-width: 768px) {
+    .rendez-vous-grid { grid-template-columns: 1fr; }
+    .paiement { padding: 60px 20px; }
+    .paiement ul { flex-direction: column; align-items: center; gap: 8px; }
+    .customisation-options { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
     }
+    .logo { font-size: 24px; }
+    nav ul { gap: 4px; flex-wrap: wrap; justify-content: center; }
+    nav a { font-size: 13px; padding: 6px 12px; }
 
-    window.onclick = function(event) {
-        if (event.target.classList.contains('modal')) {
-            event.target.style.display = "none";
-        }
+    .hero { padding: 50px 20px; gap: 32px; }
+    .hero h1 { font-size: 40px; }
+    .hero p { font-size: 15px; }
+    .hero-image img { height: 380px; }
+
+    .services { padding: 70px 20px; }
+    .service-grid { grid-template-columns: 1fr; }
+    .services h2,
+    .reservation h2,
+    .a-savoir h2 { font-size: 30px; }
+
+    .reservation { padding: 65px 16px; }
+    .reservation-form { padding: 24px 16px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+
+    .a-savoir { padding: 65px 20px; }
+    .information-box { padding: 16px; }
+    footer { padding: 32px 20px; }
+
+    .modal-content { padding: 1.5rem; width: 95%; }
+    .modal-content h2 { font-size: 1.4rem; }
+}
+
+/* ===== 18. ACESSIBILIDADE ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
-
-    let selectedCustomisation = null;
-
-    function selectCustomisation(option) {
-        selectedCustomisation = option;
-        document.querySelectorAll('.customisation-options .option').forEach(opt => {
-            opt.classList.remove('selected');
-        });
-        document.querySelector(`.customisation-options .option[onclick="selectCustomisation('${option}')"]`).classList.add('selected');
-        document.getElementById('customisation-booking-btn').disabled = false;
+    .reveal {
+        opacity: 1;
+        transform: none;
     }
-
-    document.getElementById('customisation-booking-btn').addEventListener('click', function() {
-        if (selectedCustomisation) {
-            document.getElementById('service').value = selectedCustomisation === 'lace' ? 'Customisation Lace 13x4 / 13x6' : 'Customisation Closure';
-            closeModal('customisation-modal');
-            document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
-        }
-    });
-
-    document.getElementById('install-custom-booking-btn').addEventListener('click', function() {
-        document.getElementById('service').value = 'Install & Custom';
-        closeModal('install-custom-modal');
-        document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
-    });
-
-    document.getElementById('installation-booking-btn').addEventListener('click', function() {
-        document.getElementById('service').value = 'Installation';
-        closeModal('installation-modal');
-        document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
-    });
-
-    document.getElementById('ponytail-booking-btn').addEventListener('click', function() {
-        document.getElementById('service').value = 'Ponytail';
-        closeModal('ponytail-modal');
-        document.getElementById('reservation').scrollIntoView({behavior: 'smooth'});
-    });
-</script>
-
-</body>
-</html>
+}
